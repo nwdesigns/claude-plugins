@@ -106,7 +106,7 @@ Remove the plugin with `claude plugin uninstall nwdesigns-mods@nwdesigns --scope
 ### nwdesigns hub
 
 - **What you see:** the hub tools (`list_projects`, `get_context`, `list_handoffs`, `send_handoff`, `resolve_handoff`) in every session, with no manual `claude mcp add`.
-- **Setup:** once per machine, run `/mcp`, select the `nwdesigns` server of this plugin and sign in with your nwdesigns.it Google account. If you added the hub by hand before, Claude Code keeps that copy and skips this one (same URL), so there is nothing to do.
+- **Setup:** once per machine, run `/mcp`, select `plugin:nwdesigns-mods:nwdesigns` and sign in with your nwdesigns.it Google account. If you added the hub by hand before, Claude Code keeps that copy and skips this one (same URL), so there is nothing to do.
 - **Limits:** no on/off switch. To stop it, disable the server in `/mcp`. Claude Code only: the Claude app and Codex still connect by hand (see the repo README).
 
 ## Develop
