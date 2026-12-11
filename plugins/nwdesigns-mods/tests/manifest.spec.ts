@@ -1,7 +1,7 @@
 import { describe, test, expect } from "bun:test";
 
-const dir = new URL("..", import.meta.url).pathname;
-const read = async (f: string) => JSON.parse(await Bun.file(dir + f).text());
+// A file URL keeps paths with spaces intact; URL.pathname would encode them as %20.
+const read = async (f: string) => JSON.parse(await Bun.file(new URL(`../${f}`, import.meta.url)).text());
 
 // agy plugin import reads MCP servers only from .mcp.json, not from an inline plugin.json entry.
 describe("hub MCP packaging", () => {
