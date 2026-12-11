@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nwdesigns": {
+      "type": "http",
+      "url": "https://hub.nwdesigns.it/mcp"
+    }
+  }
+}

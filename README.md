@@ -49,7 +49,9 @@ The hub is one MCP server: `https://hub.nwdesigns.it/mcp`. Sign in with your nwd
 
 - Claude app: Settings → Connectors → add a custom connector with the URL above.
 - Claude Code: install nwdesigns-mods 0.5.0 or later, then `/mcp` to sign in. Without the plugin: `claude mcp add --transport http --scope user nwdesigns https://hub.nwdesigns.it/mcp`. With both, Claude Code keeps the manual copy and skips the plugin one.
-- Codex: `codex mcp add nwdesigns --url https://hub.nwdesigns.it/mcp`, then `codex mcp login nwdesigns --scopes hub:read,hub:write,offline_access`.
+- Codex: `codex plugin marketplace add nwdesigns/claude-plugins`, then `codex plugin add nwdesigns-mods@nwdesigns`. Only the hub server loads; the mods are Claude Code only. Without the plugin: `codex mcp add nwdesigns --url https://hub.nwdesigns.it/mcp`. Then sign in with `codex mcp login nwdesigns --scopes hub:read,hub:write,offline_access`.
+- Antigravity CLI: `agy plugin import <path to plugins/nwdesigns-mods>` converts the plugin; only the hub server loads.
+- Pi: `pi mcp add nwdesigns --url https://hub.nwdesigns.it/mcp`. Pi cannot load this plugin.
 
 The plugin source stays in the git history of this repo.
 

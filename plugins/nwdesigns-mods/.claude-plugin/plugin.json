@@ -1,18 +1,13 @@
 {
   "name": "nwdesigns-mods",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "nwdesigns team mods: secret redaction, Secret Box, Blast Radius, collision guard, recording mode, completion check, plan-mode effort, a status band, Prompt Bouncer, Diagram Pane, a PHP language server with WordPress stubs and the nwdesigns hub MCP server.",
   "author": {
     "name": "nwdesigns"
   },
   "license": "Apache-2.0",
   "types": "./types/index.d.ts",
-  "mcpServers": {
-    "nwdesigns": {
-      "type": "http",
-      "url": "https://hub.nwdesigns.it/mcp"
-    }
-  },
+  "mcpServers": "./.mcp.json",
   "lspServers": {
     "intelephense": {
       "command": "intelephense",
