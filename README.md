@@ -29,7 +29,7 @@ The upstream Blast Radius in `anthropics/claude-code-playground` is an alternati
 
 ## The old context-hub plugin
 
-The `context-hub` plugin was removed on 2026-10-10. The nwdesigns hub needs no plugin: connect to it directly (see below).
+The `context-hub` plugin was removed on 2026-10-10. Since nwdesigns-mods 0.5.0, that plugin registers the hub MCP server for Claude Code. The Claude app and Codex connect to it directly (see below).
 
 ### Remove it
 
@@ -48,7 +48,7 @@ If you enabled desktop notices, also stop the notify unit:
 The hub is one MCP server: `https://hub.nwdesigns.it/mcp`. Sign in with your nwdesigns.it Google account.
 
 - Claude app: Settings → Connectors → add a custom connector with the URL above.
-- Claude Code: `claude mcp add --transport http --scope user nwdesigns https://hub.nwdesigns.it/mcp`, then `/mcp` to sign in.
+- Claude Code: install nwdesigns-mods 0.5.0 or later, then `/mcp` to sign in. Without the plugin: `claude mcp add --transport http --scope user nwdesigns https://hub.nwdesigns.it/mcp`. With both, Claude Code keeps the manual copy and skips the plugin one.
 - Codex: `codex mcp add nwdesigns --url https://hub.nwdesigns.it/mcp`, then `codex mcp login nwdesigns --scopes hub:read,hub:write,offline_access`.
 
 The plugin source stays in the git history of this repo.

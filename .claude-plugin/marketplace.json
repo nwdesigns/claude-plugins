@@ -7,8 +7,8 @@
   "plugins": [
     {
       "name": "nwdesigns-mods",
-      "description": "nwdesigns team mods: secret redaction, Secret Box, Blast Radius, collision guard, recording mode, completion check, plan-mode effort, a status band, Prompt Bouncer, Diagram Pane and a PHP language server with WordPress stubs",
-      "version": "0.4.0",
+      "description": "nwdesigns team mods: secret redaction, Secret Box, Blast Radius, collision guard, recording mode, completion check, plan-mode effort, a status band, Prompt Bouncer, Diagram Pane, a PHP language server with WordPress stubs and the nwdesigns hub MCP server",
+      "version": "0.5.0",
       "source": "./plugins/nwdesigns-mods"
     }
   ]
