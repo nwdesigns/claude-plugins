@@ -49,14 +49,17 @@ export function ensureIgnored(text: string): string | null {
 // be read from shell text. Two things never count: an example file, and an `add`
 // that stages no file of yours (`git worktree add`, `git remote add`).
 export function stagesEnv(command: string): boolean {
-  const text = command.replace(
+  const names = command.match(/\.env\b(\.[\w-]+)*/g) ?? [];
+  if (!names.some((n) => REAL.test(n) && !EXAMPLE.test(n))) return false;
+  const rest = command.replace(
     /\bgit(\s+-C\s+[\w./~-]+)?\s+(worktree|remote)\s+add\b/g,
     " ",
   );
-  return (
-    /\bgit\b[^;&|]*\badd\b/.test(text) &&
-    (text.match(/\.env\b(\.[\w-]+)*/g) ?? []).some((name) => !EXAMPLE.test(name))
-  );
+  if (rest === command) return /\bgit\b[^;&|]*\badd\b/.test(command);
+  // Next to a worktree, any later git with an add or a stage refuses.
+  const git = rest.search(/\bgit\b/);
+  return git >= 0 && /\b(add|stage)\b/.test(rest.slice(git));
 }
 
-const EXAMPLE = /\.(example|sample|template|dist)(\.|$)/;
+const REAL = /\.env\b(?!\.(example|sample|template|dist)(?![\w-]))/;
+const EXAMPLE = /\.(example|sample|template|dist)$/;

@@ -66,6 +66,16 @@ describe("secret-box .env helpers", () => {
     "ls -a | grep .env | xargs git add",
     `f=.env; git add "$f"`,
     "git worktree add ../x && cp .env ../x && git -C ../x add .",
+    "git worktree add -b fix '../R&D' && cp .env '../R&D/' && git -C '../R&D' add .",
+    "git worktree add ../wt && cp .env ../wt/ && git -C ../wt stage -A",
+    "git worktree add ../x\ngit add .env",
+    "git -C worktree add .env",
+    // Only a name that ends in the marker is an example.
+    "git add -f .env.production.example.local",
+    "git add -f .env.example.env",
+    "git add prod.env.example.env",
+    "git add -f .env.local.example.bak",
+    "git add .env.distribution.local",
     // The same command writes the file, so the check at the commit misses it.
     "cp .env.example .env && git add -A && git commit -m x",
     "cp a apps/api/.env && git -C apps add api && git -C apps commit -m x",
