@@ -43,11 +43,20 @@ export function ensureIgnored(text: string): string | null {
   return `${text}${text && !text.endsWith("\n") ? "\n" : ""}.env\n`;
 }
 
-// A command that stages a .env file by name. `git add -A` is caught at the
-// commit, by the staged list.
+// A command that holds a `git add` and names a .env file, anywhere: wide on
+// purpose. The staged list is read before the command runs, so it misses a file
+// that the same command writes and stages, and which folder an add covers cannot
+// be read from shell text. Two things never count: an example file, and an `add`
+// that stages no file of yours (`git worktree add`, `git remote add`).
 export function stagesEnv(command: string): boolean {
+  const text = command.replace(
+    /\bgit(\s+-C\s+[\w./~-]+)?\s+(worktree|remote)\s+add\b/g,
+    " ",
+  );
   return (
-    /\bgit\b[^;&|]*\badd\b/.test(command) &&
-    /\.env\b(?!\.(example|sample|template|dist))/.test(command)
+    /\bgit\b[^;&|]*\badd\b/.test(text) &&
+    (text.match(/\.env\b(\.[\w-]+)*/g) ?? []).some((name) => !EXAMPLE.test(name))
   );
 }
+
+const EXAMPLE = /\.(example|sample|template|dist)(\.|$)/;

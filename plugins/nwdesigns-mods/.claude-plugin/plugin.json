@@ -1,6 +1,6 @@
 {
   "name": "nwdesigns-mods",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "nwdesigns team mods: secret redaction, Secret Box, Blast Radius, collision guard, recording mode, completion check, plan-mode effort, a status band, Prompt Bouncer, Diagram Pane, a PHP language server with WordPress stubs and the nwdesigns hub MCP server.",
   "author": {
     "name": "nwdesigns"

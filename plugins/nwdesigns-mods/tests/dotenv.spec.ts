@@ -42,4 +42,36 @@ describe("secret-box .env helpers", () => {
     expect(stagesEnv("git add .env.example src/")).toBe(false);
     expect(stagesEnv("cat .env && echo add")).toBe(false);
   });
+
+  test.each([
+    // The two real false positives of 2026-12-30.
+    `git add -- tests/cutover-rehearsal && gh pr create --body "uses .env.production.example"`,
+    `git -C /a/b worktree add -b fix/x ../x origin/main; grep -n '.env' README.md`,
+    "git add .env.production.example .env.sample docs/.env.example.md",
+    "git remote add up git@example.com:a/b.git && cat .env",
+    "git add .envrc src/env.ts",
+  ])("stagesEnv lets it through: %s", (command) => {
+    expect(stagesEnv(command)).toBe(false);
+  });
+
+  test.each([
+    "git add -f -- config/.env.local",
+    "git add .env.example .env",
+    "git add .env*",
+    "git add .env.{local,example}",
+    "git add prod.env",
+    "git add \\\n  .env",
+    `git -c user.name="Build Bot" add -f .env`,
+    `bash -c "git add .env"`,
+    "ls -a | grep .env | xargs git add",
+    `f=.env; git add "$f"`,
+    "git worktree add ../x && cp .env ../x && git -C ../x add .",
+    // The same command writes the file, so the check at the commit misses it.
+    "cp .env.example .env && git add -A && git commit -m x",
+    "cp a apps/api/.env && git -C apps add api && git -C apps commit -m x",
+    "cp a apps/api/.env && git add apps/* && git commit -m x",
+    "cp a .env && git add -u && git commit -m x",
+  ])("stagesEnv refuses: %s", (command) => {
+    expect(stagesEnv(command)).toBe(true);
+  });
 });
